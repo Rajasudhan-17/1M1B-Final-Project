@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #E6F1EB;
+  --color-grid: #CFE2D8;
+  --color-ink: #10231F;
+  --color-wave: #2533C9;
+  --color-signal: #B83A12;
+  --color-lime: #C8F04A;
+  --color-card: #FBFDFC;
+
+  --font-sans: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --paper: #E6F1EB;
+    --grid: #CFE2D8;
+    --ink: #10231F;
+    --wave: #2533C9;
+    --signal: #B83A12;
+    --lime: #C8F04A;
+    --card: #FBFDFC;
+    --shadow-ink: 6px 6px 0 #10231F;
+    --shadow-ink-sm: 4px 4px 0 #10231F;
+  }
+
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* WCAG 2.2 visible keyboard focus */
+  :focus-visible {
+    outline: 3px solid var(--wave);
+    outline-offset: 3px;
+  }
+}
+
+/* 28px graph grid paper */
+.lab-paper-bg {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Lab notebook card: 2px ink border, 4px radius, hard 6px 6px 0 ink shadow */
+.lab-card {
+  background-color: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: var(--shadow-ink);
+}
+
+/* Gate box & interactive control button styling */
+.lab-gate {
+  background-color: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  min-height: 44px;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.lab-gate:hover,
+.lab-gate:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.lab-gate-active {
+  background-color: var(--lime);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Flowing dashed blue quantum circuit wire */
+@keyframes wire-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.quantum-wire-flow {
+  stroke: var(--wave);
+  stroke-width: 2.25;
+  stroke-dasharray: 8 6;
+  animation: wire-flow 1.2s linear infinite;
+}
+
+/* Subtle crisp scrollbar matching notebook aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border-radius: 4px;
+}
+
+/* Respect prefers-reduced-motion completely */
+@media (prefers-reduced-motion: reduce) {
+  .quantum-wire-flow {
+    animation: none !important;
+  }
+  .lab-gate,
+  .lab-gate:hover,
+  .lab-gate:focus-visible {
+    transition: none !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

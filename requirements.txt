@@ -1,0 +1,19 @@
+# Quantum Computing Core (Qiskit SDK 2.x)
+qiskit>=2.0.0,<3.0.0
+qiskit-aer>=0.17.0
+pylatexenc>=2.10
+
+# Numerical & Data Processing
+numpy>=2.0.0
+pandas>=2.2.0
+
+# Visualization & Interactive UI / API
+matplotlib>=3.9.0
+plotly>=6.0.0
+streamlit>=1.45.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+
+# Testing
+pytest>=8.0.0
+httpx>=0.27.0

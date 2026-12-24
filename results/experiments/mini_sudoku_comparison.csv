@@ -1,0 +1,3 @@
+iterations,shots,counts_0110,counts_1001,prob_0110,prob_1001,combined_valid_probability,statevector_valid_probability,theoretical_valid_probability,circuit_depth,transpiled_depth,transpiled_cx_count
+1,1024,394,400,0.384765625,0.390625,0.775390625,0.7812499999999933,0.7812500000000001,20,79,50
+2,1024,524,450,0.51171875,0.439453125,0.951171875,0.945312499999984,0.9453124999999999,38,156,100

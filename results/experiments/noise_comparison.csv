@@ -1,0 +1,3 @@
+circuit_label,total_qubits,logical_depth,transpiled_depth,transpiled_cx_count,two_qubit_error,ideal_valid_prob,noisy_valid_prob,probability_drop,tvd,top_ideal_state,top_noisy_state,noise_applied
+"Simple Grover (n=4, r=3, target=1011)",4,32,161,84,0.02,0.9619140625,0.283203125,0.6787109375,0.6787109375,1011,1011,True
+"Mini-Sudoku (9 qubits, r=2, valid=0110/1001)",9,38,156,100,0.02,0.9443359375,0.3056640625,0.638671875,0.638671875,0110,0110,True
